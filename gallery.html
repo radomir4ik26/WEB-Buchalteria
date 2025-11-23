@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Галерея подій - Бухгалтерія Онлайн">
+    <title>Галерея - Бухгалтерія Онлайн</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- jQuery & jQuery UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/mobile-fixes.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="loader-inner">
+                <div class="loader-icon">₴</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+   <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-contacts">
+                        <span><i class="icon">📞</i> +380 96 338 5924</span>
+                        <span><i class="icon">✉️</i> radomyr.vinichenko@viti.edu.ua</span>
+                    </div>
+                    <div class="header-socials">
+                        <a href="https://t.me/zend223" class="social-link" target="_blank">Telegram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">₴</div>
+                        <div class="logo-text">
+                            <span class="logo-title">Бухгалтерія</span>
+                            <span class="logo-subtitle">Професійний портал</span>
+                        </div>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        <span>Головна</span>
+                    </a></li>
+                    <li><a href="about.html" class="nav-link">
+                        <span class="nav-icon">ℹ️</span>
+                        <span>Про сайт</span>
+                    </a></li>
+                    <li><a href="gallery.html" class="nav-link active">
+                        <span class="nav-icon">🖼️</span>
+                        <span>Галерея</span>
+                    </a></li>
+                    <li><a href="news.html" class="nav-link">
+                        <span class="nav-icon">📰</span>
+                        <span>Новини</span>
+                    </a></li>
+                    <li><a href="contacts.html" class="nav-link">
+                        <span class="nav-icon">📍</span>
+                        <span>Контакти</span>
+                    </a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="container">
+            <div class="gallery-hero-content" data-aos="fade-up">
+                <h1>Наша галерея подій</h1>
+                <p>Фотозвіти з професійних заходів, конференцій та семінарів для бухгалтерів України</p>
+                <div style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; font-size: 0.95rem;">
+                    <span>🎯 15+ заходів у 2025 році</span>
+                    <span>👥 5000+ учасників</span>
+                    <span>🏙️ 6 міст України</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <div class="gallery-content">
+        <div class="container">
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-image" id="modalImage"></div>
+            <div class="modal-body">
+                <div class="modal-meta" id="modalMeta"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-description" id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                        <div class="footer-logo">
+                            <div class="logo-icon">₴</div>
+                            <span>Бухгалтерія Онлайн</span>
+                        </div>
+                        <p class="footer-desc">Професійний інформаційний портал для бухгалтерів України з актуальними новинами та корисними матеріалами.</p>
+                        <div class="footer-socials">
+                            <a href="https://t.me/zend223" target="_blank" class="social-icon" title="Telegram">t</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="footer-title">Швидкі посилання</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Головна</a></li>
+                            <li><a href="about.html">Про сайт</a></li>
+                            <li><a href="gallery.html">Галерея</a></li>
+                            <li><a href="news.html">Новини</a></li>
+                            <li><a href="contacts.html">Контакти</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="footer-title">Корисні ресурси</h3>
+                        <ul class="footer-links">
+                            <li><a href="https://buh.ligazakon.net/" target="_blank" rel="noopener">Liga:Zakon Бухгалтерія</a></li>
+                            <li><a href="https://www.golovbuh.com.ua/" target="_blank" rel="noopener">Головбух</a></li>
+                            <li><a href="https://uteka.ua/" target="_blank" rel="noopener">UTEKA</a></li>
+                            <li><a href="https://buhgalter911.com/" target="_blank" rel="noopener">Бухгалтер 911</a></li>
+                            <li><a href="https://tax.gov.ua/" target="_blank" rel="noopener">ДПС України</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                        <h3 class="footer-title">Контакти</h3>
+                       <ul class="footer-contacts">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>м. Київ, вул. Сім'ї Стешенків 7</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <span><a href="tel:+380963385924" style="color: inherit;">+380 96 338 59 24</a></span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <span><a href="mailto:radomyr.vinichenko@viti.edu.ua" style="color: inherit;">radomyr.vinichenko@viti.edu.ua</a></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 Бухгалтерія Онлайн. Всі права захищено.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#" data-modal="privacyModal" onclick="return false;">Політика конфіденційності</a>
+                        <a href="#" data-modal="termsModal" onclick="return false;">Умови використання</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">↑</button>
+
+     <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="modal-body">
+                <h2>Політика конфіденційності</h2>
+                <p>Ця Політика конфіденційності визначає порядок отримання, зберігання, обробки, використання і розкриття персональних даних користувача порталу «Бухгалтерія Онлайн».</p>
+                
+                <h3>1. Збір даних</h3>
+                <p>Ми збираємо лише ті дані, які ви добровільно надаєте через форми зворотного зв'язку (ім'я, email, телефон).</p>
+                
+                <h3>2. Використання інформації</h3>
+                <p>Ваші дані використовуються виключно для надання відповідей на ваші запити та покращення якості наших послуг.</p>
+                
+                <h3>3. Захист даних</h3>
+                <p>Ми гарантуємо, що ваші персональні дані не будуть передані третім особам без вашої згоди, крім випадків, передбачених законодавством.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="modal-body">
+                <h2>Умови використання</h2>
+                <p>Ласкаво просимо на портал «Бухгалтерія Онлайн». Використовуючи цей сайт, ви погоджуєтесь з наступними умовами:</p>
+                
+                <h3>1. Інтелектуальна власність</h3>
+                <p>Всі матеріали (статті, новини, дизайн) є власністю проекту або використовуються за ліцензією. Копіювання заборонено.</p>
+                
+                <h3>2. Відмова від відповідальності</h3>
+                <p>Інформація на сайті носить ознайомлювальний характер. Ми не несемо відповідальності за можливі неточності або збитки від використання цієї інформації.</p>
+                
+                <h3>3. Правила поведінки</h3>
+                <p>Користувачі зобов'язуються використовувати сайт тільки в законних цілях і не порушувати права інших осіб.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script>
+        // Gallery functionality
+        $(document).ready(function() {
+            // Render gallery items
+            function renderGallery() {
+                let html = '';
+                
+                galleryData.forEach((item, index) => {
+                    html += `
+                        <div class="gallery-item" data-aos="fade-up" data-aos-delay="${index * 50}" onclick="openModal(${item.id})">
+                            <div class="gallery-image" style="background-image: url('${item.image}');">
+                                <img src="${item.image}" alt="${item.title}" loading="lazy">
+                            </div>
+                            <div class="gallery-content-inner">
+                                <div class="gallery-meta">
+                                    <span class="gallery-date">📅 ${item.date}</span>
+                                    <span class="gallery-location">📍 ${item.location}</span>
+                                </div>
+                                <h3 class="gallery-title">${item.title}</h3>
+                                <p class="gallery-description">${item.description.substring(0, 120)}...</p>
+                                <div class="gallery-footer">
+                                    <span class="gallery-view">Детальніше →</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                $('#galleryGrid').html(html);
+            }
+            
+            renderGallery();
+        });
+
+        // Open modal
+        function openModal(id) {
+            const item = galleryData.find(g => g.id === id);
+            if (item) {
+                $('#modalImage').css('background-image', `url('${item.image}')`).html(`
+                    <img src="${item.image}" alt="${item.title}">
+                `);
+                
+                $('#modalMeta').html(`
+                    <div class="modal-meta-item">
+                        <span>📅</span>
+                        <strong>${item.date}</strong>
+                    </div>
+                    <div class="modal-meta-item">
+                        <span>📍</span>
+                        <strong>${item.location}</strong>
+                    </div>
+                `);
+                
+                $('#modalTitle').text(item.title);
+                $('#modalDescription').text(item.description);
+                $('#galleryModal').addClass('active');
+                $('body').css('overflow', 'hidden');
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            $('#galleryModal').removeClass('active');
+            $('body').css('overflow', 'auto');
+        }
+
+        // Close modal on overlay click
+        $(document).on('click', '.modal', function(e) {
+            if ($(e.target).hasClass('modal')) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        $(document).on('keydown', function(e) {
+            if (e.keyCode === 27 && $('#galleryModal').hasClass('active')) {
+                closeModal();
+            }
+        });
+
+        
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
